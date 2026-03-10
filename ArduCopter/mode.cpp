@@ -54,6 +54,11 @@ Mode *Copter::mode_from_mode_num(const Mode::Number mode)
             return &mode_circle;
 #endif
 
+#if MODE_EKF_REPLAY_ENABLE
+        case Mode::Number::EKF_REPLAY:
+            return &mode_ekf_replay;
+#endif
+
 #if MODE_LOITER_ENABLED
         case Mode::Number::LOITER:
             return &mode_loiter;

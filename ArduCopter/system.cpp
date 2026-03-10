@@ -198,6 +198,7 @@ void Copter::init_ardupilot()
 
     // flag that initialisation has completed
     ap.initialised = true;
+    // init_trajectory();
 }
 
 

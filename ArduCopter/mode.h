@@ -101,7 +101,7 @@ public:
         AUTOROTATE =   26,  // Autonomous autorotation
         AUTO_RTL =     27,  // Auto RTL, this is not a true mode, AUTO will report as this mode if entered to perform a DO_LAND_START Landing sequence
         TURTLE =       28,  // Flip over after crash
-
+        EKF_REPLAY = 36,
         // Mode number 30 reserved for "offboard" for external/lua control.
 
         // Mode number 127 reserved for the "drone show mode" in the Skybrush
@@ -866,6 +866,10 @@ protected:
 #endif
 
 
+
+
+
+
 class ModeBrake : public Mode {
 
 public:
@@ -1237,6 +1241,31 @@ private:
 
     // guided mode is paused or not
     bool _paused;
+};
+
+
+class ModeEKFReplay : public ModeGuided {
+
+public:
+    using ModeGuided::ModeGuided;
+    Number mode_number() const override { return Number::EKF_REPLAY; }
+
+    // ModeEKFReplay();
+
+    bool init(bool ignore_checks) override;
+    bool requires_position() const override { return false;}
+    bool reached_target(const Vector3p &target);
+    void run() override;
+
+protected:
+
+    const char *name() const override { return "EKF_REPLAY"; }
+    const char *name4() const override { return "EKF"; }
+
+private:
+
+    // uint16_t replay_index;
+    // uint16_t replay_counter;
 };
 
 #if AP_SCRIPTING_ENABLED

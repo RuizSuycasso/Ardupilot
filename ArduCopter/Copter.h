@@ -73,9 +73,13 @@
 #include <AP_Winch/AP_Winch_config.h>
 #include <AP_SurfaceDistance/AP_SurfaceDistance.h>
 
+
+
 // Configuration
 #include "defines.h"
 #include "config.h"
+#include "data.h"
+
 
 #if FRAME_CONFIG == HELI_FRAME
  #define MOTOR_CLASS AP_MotorsHeli
@@ -93,7 +97,7 @@
 #include "GCS_Copter.h"
 #include "AP_Rally.h"           // Rally point library
 #include "AP_Arming_Copter.h"
-
+#include <AP_InertialNav/AP_InertialNav.h>    // Inertial navigation library
 #include <AP_ExternalControl/AP_ExternalControl_config.h>
 #if AP_EXTERNAL_CONTROL_ENABLED
 #include "AP_ExternalControl_Copter.h"
@@ -227,7 +231,7 @@ public:
     friend class ModeZigZag;
     friend class ModeAutorotate;
     friend class ModeTurtle;
-
+    friend class ModeEKFReplay;
     friend class _AutoTakeoff;
 
     friend class PayloadPlace;
@@ -258,6 +262,8 @@ private:
     // flight modes convenience array
     AP_Int8 *flight_modes;
     const uint8_t num_flight_modes = 6;
+
+    AP_InertialNav *inertial_nav;
 
     AP_SurfaceDistance rangefinder_state {ROTATION_PITCH_270, 0U};
     AP_SurfaceDistance rangefinder_up_state {ROTATION_PITCH_90, 1U};
@@ -353,6 +359,7 @@ private:
     // state about the Copter.  It replaces a global variable which was
     // used to track this state.
     uint32_t ap_value() const;
+    void init_trajectory();
 
     // These variables are essentially global variables.  These should
     // be removed over time.  It is critical that the offsets of these
@@ -1050,6 +1057,9 @@ private:
 #endif
 #if MODE_FOLLOW_ENABLED
     ModeFollow mode_follow;
+#endif
+#ifdef MODE_EKF_REPLAY_ENABLE
+    ModeEKFReplay mode_ekf_replay;
 #endif
 #if MODE_GUIDED_ENABLED
     ModeGuided mode_guided;

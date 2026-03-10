@@ -126,6 +126,10 @@
  # define AC_NAV_GUIDED    1
 #endif
 
+#ifndef MODE_EKF_REPLAY_ENABLE
+  #define MODE_EKF_REPLAY_ENABLE 1
+#endif
+
 //////////////////////////////////////////////////////////////////////////////
 // Acro - fly vehicle in acrobatic mode
 #ifndef MODE_ACRO_ENABLED
